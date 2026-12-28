@@ -3,7 +3,7 @@ set -eux
 
 [ -z "${PACKAGE}" ] && exit 1
 
-export VERSION=$(apk --no-cache -X https://dl-cdn.alpinelinux.org/alpine/edge/testing list "$PACKAGE" | grep -v fetch | cut -d- -f2)
+export VERSION=$(apk --no-cache -X https://cdn.alpinelinux.org/edge/testing list "$PACKAGE" | grep -v fetch | cut -d- -f2)
 export ARCH=$(uname -m)
 
 src_dir=${SRC_DIR:-/src}
@@ -15,9 +15,9 @@ apk update && apk add file rdfind
 
 "$tools_dir"/witchery-compose \
 	-k /etc/apk/keys \
-	-X https://dl-cdn.alpinelinux.org/alpine/edge/main \
-	-X https://dl-cdn.alpinelinux.org/alpine/edge/community \
-	-X https://dl-cdn.alpinelinux.org/alpine/edge/testing \
+	-X https://cdn.alpinelinux.org/edge/main \
+	-X https://cdn.alpinelinux.org/edge/community \
+	-X https://cdn.alpinelinux.org/edge/testing \
 	-d "$PACKAGE" \
 	-d mesa-gl \
 	-d mesa-egl \
